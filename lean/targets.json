@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-153618-33BA-GarciaFernandezPalettaRetoreRhoCircuitDepth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For an open chain of $N\\ge 2$ sites let $S\\subseteq\\{1,\\ldots,N-1\\}$ be the sites with inhomogeneity $\\rho$. All other sites, including site $N$, have inhomogeneity $+\\kappa$. Consider one period of the circuit obtained from $M\\propto t(\\kappa)$. Its chronological gate order is $\\widetilde K_N^L(\\kappa)$ at site $N$, followed by $Y_j$ on bonds $(j,j+1)$ for $j=N-1,\\ldots,1$, then $K_1^R(\\kappa)$ at site $1$, then $V_j$ on the bonds with $j\\in S$ in increasing $j$. Here $Y_j=W_j$ for $j\\in S$ and $Y_j=U_j$ elsewhere.\n\nEvery such circuit requires at least $N+1$ layers. The all-$+\\kappa$ circuit takes exactly $N+1$ layers. For odd $N$ and each $1\\le r\\le (N-1)/2$, the placement\n$$\nS=\\left\\{\\frac{N+1}{2}-r+1+2k : 0\\le k<r\\right\\}\n$$\nhas $r$ distinct allowed sites and its circuit also takes exactly $N+1$ layers. Thus it attains the minimum among placements with that fixed number of $\\rho$ sites.",
+          "title": "Sharp circuit depth with +κ and ρ inhomogeneities (García Fernández–Paletta–Retore, Eq. (72))",
+          "value": "The bound and attaining placements give the exact layer count for the stated families of open-chain circuits within the transfer-matrix construction."
+        },
+        "zh": {
+          "statement": "考虑 $N\\ge 2$ 个站点的开边界链。设 $S\\subseteq\\{1,\\ldots,N-1\\}$ 为取非均匀参数 $\\rho$ 的站点，其余站点（包括站点 $N$）取 $+\\kappa$。考虑由 $M\\propto t(\\kappa)$ 得到的一周期线路。按时间顺序，先在站点 $N$ 施加 $\\widetilde K_N^L(\\kappa)$，再依 $j=N-1,\\ldots,1$ 在键 $(j,j+1)$ 上施加 $Y_j$，随后在站点 $1$ 施加 $K_1^R(\\kappa)$，最后依 $j$ 递增在 $j\\in S$ 的键上施加 $V_j$。当 $j\\in S$ 时 $Y_j=W_j$，其余处 $Y_j=U_j$。\n\n所有此类线路至少需要 $N+1$ 层。全取 $+\\kappa$ 的线路恰需 $N+1$ 层。对于奇数 $N$ 和每个 $1\\le r\\le (N-1)/2$，式 (72) 的配置\n$$\nS=\\left\\{\\frac{N+1}{2}-r+1+2k : 0\\le k<r\\right\\}\n$$\n给出 $r$ 个互异的允许站点，对应线路也恰需 $N+1$ 层，因此在固定 $\\rho$ 站点数为 $r$ 的配置中达到最小深度。",
+          "title": "+κ 与 ρ 非均匀参数的开边界线路最小深度（García Fernández–Paletta–Retore，式 (72)）",
+          "value": "下界与达界配置给出了转移矩阵构造中这些开边界线路族所需的确切层数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Miguel García Fernández",
+          "Chiara Paletta",
+          "Ana L. Retore"
+        ],
+        "locator": "§3.3.1, “With inhomogeneities of types +κ and ρ”, pp. 24–25, Eqs. (72)–(74), Figures 13–14 and the paragraph immediately following Figure 14. Lemma 1 and Eq. (35), p. 12, give the factor order.",
+        "path": "README.md",
+        "prior_credit": "The authors state the bound and the attaining placements on p. 24 and report finite checks on p. 25. The bound follows from the ordered chain of all bond gates and both endpoint gates in their Lemma 1 and Eqs. (73)–(74). The additional gates at the sites in Eq. (72) have disjoint supports and can be inserted within those same layers. The all-κ staircase is also stated in §3.2.1, p. 19. The paper states the general depth conclusion without spelling out this scheduling argument.",
+        "revision": "a99765c73635ceb8bd691a2ac8639e9ce3d86c25",
+        "sha256": "42aaf8d4efb7585515e3d48f3e8aa1f84ed6b4ff14076c3cbcda86d3b746cf3a"
+      },
+      "state": "preparing",
+      "target_digest": "a5016b4e5455e066f0cf41fa6ccce68308e494564dfd8ad8e8201d1792d17730"
+    }
+  }
 }
