@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty set is valid at every permitted length. At length two, site one is the only possible selected site.",
+      "clause": "chain-and-positions",
+      "conclusion": "The validity predicate therefore gives the specified two-type configurations with positive kappa at the final site.",
+      "definitions": "The members of the finite set are precisely the one-based sites carrying rho. Its complement carries positive kappa.",
+      "dependencies": "The chain length restriction occurs in the outer target quantifier. The validity predicate uses natural-number membership and inequalities.",
+      "hypotheses": "The membership condition requires every selected site j to satisfy one at most j and j strictly less than the chain length.",
+      "nonvacuity": "The empty set and the set containing only site one both give concrete valid configurations at length two.",
+      "quantifiers": "The lower bound ranges over every natural chain length at least two and every finite set of allowed rho positions.",
+      "scope_and_credit": "The allowed sites and final-site condition come from Section 3.3.1, Eq. (71), footnote 14, and the opening paragraph on p. 24.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length two the descending sweep has one bond. The final block is empty or contains a second occurrence on that bond.",
+      "clause": "chronological-gates",
+      "conclusion": "The list starts at site N, sweeps bonds N minus one through one, visits site one, and then visits the selected bonds in increasing order.",
+      "definitions": "A pair is the inclusive support of an occurrence. Separate occurrences on the same bond occupy separate list indices.",
+      "dependencies": "Eqs. (31)–(32) decode the arrows in Eq. (35). Eq. (74) and Fig. 12 identify the gates whose supports the list retains.",
+      "hypotheses": "The final site carries positive kappa, and every selected interior site supplies W in the sweep and an extra V after the boundary gate.",
+      "nonvacuity": "At length three with only site two selected, the list has two boundary occurrences, two sweep occurrences, and one additional occurrence.",
+      "quantifiers": "For each admissible chain length and selected finite set, the list specifies each gate occurrence of one period.",
+      "scope_and_credit": "The chronological order is from Lemma 1, whose proof allows arbitrary earlier sites. The V block arrow printed in Eq. (73) is reversed, and the selected V gates in Eq. (72) have disjoint supports.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With zero available layers the nonempty gate list cannot be scheduled. Zero-based Lean layer labels correspond to one-based layer numbers by adding one.",
+      "clause": "schedules",
+      "conclusion": "The schedule preserves every shared-site order and permits the same layer for disjoint occurrences subject to the other constraints.",
+      "definitions": "Fin indexes occurrences and available layers. Overlap of the inclusive supports is exactly sharing a site for the singleton and bond supports.",
+      "dependencies": "The two inclusive interval inequalities implement shared-site overlap on the ordered support pairs from rhoDepthGates.",
+      "hypotheses": "The strict inequality on layers is required for each earlier occurrence that overlaps a later occurrence in the fixed gate list.",
+      "nonvacuity": "Assigning each occurrence its own chronological layer always gives a schedule at the length of the list.",
+      "quantifiers": "The existence of a schedule is checked at each natural layer count using all pairs of distinct indices in chronological order.",
+      "scope_and_credit": "Section 3.1.2, Step 3, supplies the disjoint-support commutation used here. This is the depth of the fixed elementary factorization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N equal to two the chain uses site two, bond one, and site one. Adding V at bond one cannot shorten the chain.",
+      "clause": "universal-depth-lower-bound",
+      "conclusion": "The chain requires N plus one distinct, strictly increasing layers, which gives the implication from scheduling at d to N plus one at most d.",
+      "definitions": "The two boundary occurrences and the descending Y sweep are N plus one occurrences of a chain of shared-site dependencies.",
+      "dependencies": "The argument uses the gate list order and strict shared-site precedence. The V block lies after the fixed sweep and is irrelevant to the length of this chain.",
+      "hypotheses": "Every allowed configuration includes this chain, since every bond has exactly one Y occurrence and both boundary occurrences are retained.",
+      "nonvacuity": "There are valid configurations and finite schedules at every permitted N. Full sequential execution always provides a schedule.",
+      "quantifiers": "For each natural N at least two, each valid finite set of rho positions, and each natural d, a schedule at d implies the stated lower bound.",
+      "scope_and_credit": "The authors state the minimum on p. 24 and report finite checks on p. 25. The general lower-bound deduction uses Lemma 1 and the fixed scheduling model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N equal to two the empty placement has exactly three gates and exactly three layers.",
+      "clause": "empty-placement-attains",
+      "conclusion": "One gate per layer places the N plus one occurrences in order. The universal lower bound makes this depth exact.",
+      "definitions": "The empty finite set gives only U on the bonds and omits the entire final V block.",
+      "dependencies": "This clause uses the empty-set filter in rhoDepthGates, the chronological schedule assigning different layers, and the lower-bound clause for exactness.",
+      "hypotheses": "The site parameters are all positive kappa. Both individual boundary gates and all N minus one bond gates are counted.",
+      "nonvacuity": "The empty placement is valid for every N at least two, so the sharp global minimum has a witness for every chain length.",
+      "quantifiers": "For each natural chain length at least two, a schedule exists with N plus one layers for the empty placement.",
+      "scope_and_credit": "The all-kappa staircase is stated on p. 19, immediately before Conjecture 1, and supplies the global attaining case for this two-type model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r equal to one, footnote 15 gives a single midpoint. At maximal r the first site is two and the last is N minus one.",
+      "clause": "centered-placement-domain-and-count",
+      "conclusion": "The last site is at most N minus one, and successive sites differ by two. Thus the finite set is valid and has exactly r elements.",
+      "definitions": "The image of the natural range uses the first centered site plus twice the range index. Its elements are Eq. (72) in increasing order.",
+      "dependencies": "The Odd hypothesis gives an integral midpoint. The natural-number image of the finite range establishes the distinct-site count by injectivity.",
+      "hypotheses": "With the stated upper bound, the first site is at least two and the natural subtraction agrees with ordinary integer subtraction.",
+      "nonvacuity": "At N equal to three and r equal to one the placement is the set containing site two, the first instance with positive r.",
+      "quantifiers": "The range uses odd natural N and each natural rho count r from one through half of N minus one. The index k ranges over the natural numbers below r.",
+      "scope_and_credit": "Eq. (72), footnote 15, and Fig. 13 specify the same discrete progression. The three sets in Fig. 13 are reproduced for N equal to seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A V at bond two shares the final layer with the disjoint right boundary gate. A V at bond j greater than two shares its layer with disjoint Y at j minus two.",
+      "clause": "centered-placement-attains",
+      "conclusion": "Take the site N gate in layer one, each Y at one-based layer N plus one minus j, the site one gate at N plus one, and each V at N plus three minus j. Together with the universal lower bound this attains the fixed-count minimum.",
+      "definitions": "The set is rhoDepthCentered. Its V gates have pairwise disjoint supports because selected indices differ by at least two.",
+      "dependencies": "Each V lies after all Y occurrences sharing a site with it, including Y at j minus one. The extra gates commute on disjoint supports and the common lower bound gives exactness.",
+      "hypotheses": "The smallest selected index is at least two, so no additional V occurrence shares site one with the right boundary gate.",
+      "nonvacuity": "For N equal to three and r equal to one, the extra V on bond two fits alongside the final boundary occurrence in layer four.",
+      "quantifiers": "For every odd natural N and every positive natural r within the stated upper bound, the specified placement admits a schedule with N plus one layers.",
+      "scope_and_credit": "The authors state these attaining placements in Eq. (72) and Fig. 13. This audit records a uniform scheduling deduction from the gate list for the stated range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0401f1244ae8b0834768b9e25f7f6085f6fe75b02afe83e94145c793b47448cb",
+  "repository": "lean4human/L4H-20261209-153618-33BA-GarciaFernandezPalettaRetoreRhoCircuitDepth",
+  "reviewer_operation": "site-review-_jMfMgTRl29ARiT7Y7HoTt5wmNyl4TnrGcxdAnqUtnk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement comprises the allowed placements, the fixed chronological gate list, the layer scheduling rule, the lower bound for all valid placements, the empty attaining case, and the validity, cardinality and attainability of Eq. (72). Each item is anchored in the frozen README and Lean target. The two attaining clauses combine with the universal lower bound to express exact minima. The paper supplies the statements and finite checks, and Lemma 1 supports the combinatorial deduction. Reversing the extra gate block as printed in Eq. (73) preserves the lower-bound chain and agrees on the Eq. (72) witnesses by disjointness.",
+  "source_digest": "42aaf8d4efb7585515e3d48f3e8aa1f84ed6b4ff14076c3cbcda86d3b746cf3a",
+  "target_id": "proposition"
+}

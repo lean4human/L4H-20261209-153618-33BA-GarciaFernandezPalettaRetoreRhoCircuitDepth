@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an open chain of $N\\ge 2$ sites let $S\\subseteq\\{1,\\ldots,N-1\\}$ be the sites with inhomogeneity $\\rho$. All other sites, including site $N$, have inhomogeneity $+\\kappa$.",
+      "id": "chain-and-positions",
+      "lean_fragment": "private def rhoDepthValid (n : ℕ) (positions : Finset ℕ) : Prop :=\n  ∀ j ∈ positions, 1 ≤ j ∧ j < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consider one period of the circuit obtained from $M\\propto t(\\kappa)$. Its chronological gate order is $\\widetilde K_N^L(\\kappa)$ at site $N$, followed by $Y_j$ on bonds $(j,j+1)$ for $j=N-1,\\ldots,1$, then $K_1^R(\\kappa)$ at site $1$, then $V_j$ on the bonds with $j\\in S$ in increasing $j$. Here $Y_j=W_j$ for $j\\in S$ and $Y_j=U_j$ elsewhere.",
+      "id": "chronological-gates",
+      "lean_fragment": "private def rhoDepthBond (j : ℕ) : ℕ × ℕ := (j, j + 1)\n\n/-- The gate occurrences in chronological order from Lemma 1, with one-based sites. -/\nprivate def rhoDepthGates (n : ℕ) (positions : Finset ℕ) : List (ℕ × ℕ) :=\n  let bonds := (List.range (n - 1)).map Nat.succ\n  [(n, n)] ++ bonds.reverse.map rhoDepthBond ++ [(1, 1)] ++\n    (bonds.filter fun j => decide (j ∈ positions)).map rhoDepthBond",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A schedule assigns gates to layers, with strictly increasing layer numbers for occurrences that share a site in the stated chronological order. Gates on disjoint sites can be applied in the same layer. The depth is measured for this fixed circuit decomposition with the two individual boundary gates.",
+      "id": "schedules",
+      "lean_fragment": "private def rhoDepthOverlap (a b : ℕ × ℕ) : Prop :=\n  a.1 ≤ b.2 ∧ b.1 ≤ a.2\n\n/-- A schedule preserves the order of each pair of gate occurrences sharing a site. -/\nprivate def rhoDepthFits (gates : List (ℕ × ℕ)) (d : ℕ) : Prop :=\n  ∃ layer : Fin gates.length → Fin d,\n    ∀ i j : Fin gates.length, i.val < j.val →\n      rhoDepthOverlap (gates.get i) (gates.get j) →\n      (layer i).val < (layer j).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every such circuit requires at least $N+1$ layers.",
+      "id": "universal-depth-lower-bound",
+      "lean_fragment": "      ∀ positions : Finset ℕ, rhoDepthValid n positions →\n        ∀ d : ℕ, rhoDepthFits (rhoDepthGates n positions) d → n + 1 ≤ d) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The all-$+\\kappa$ circuit takes exactly $N+1$ layers.",
+      "id": "empty-placement-attains",
+      "lean_fragment": "  (∀ n : ℕ, 2 ≤ n →\n    rhoDepthFits (rhoDepthGates n ∅) (n + 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For odd $N$ and each $1\\le r\\le (N-1)/2$, the placement\n$$\nS=\\left\\{\\frac{N+1}{2}-r+1+2k : 0\\le k<r\\right\\}\n$$\nhas $r$ distinct allowed sites",
+      "id": "centered-placement-domain-and-count",
+      "lean_fragment": "  ∀ n r : ℕ, Odd n → 1 ≤ r → r ≤ (n - 1) / 2 →\n    let positions := rhoDepthCentered n r\n    rhoDepthValid n positions ∧ positions.card = r ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For odd $N$ and each $1\\le r\\le (N-1)/2$, the placement\n$$\nS=\\left\\{\\frac{N+1}{2}-r+1+2k : 0\\le k<r\\right\\}\n$$\nhas $r$ distinct allowed sites and its circuit also takes exactly $N+1$ layers. Thus it attains the minimum among placements with that fixed number of $\\rho$ sites.",
+      "id": "centered-placement-attains",
+      "lean_fragment": "  ∀ n r : ℕ, Odd n → 1 ≤ r → r ≤ (n - 1) / 2 →\n    let positions := rhoDepthCentered n r\n    rhoDepthValid n positions ∧ positions.card = r ∧\n      rhoDepthFits (rhoDepthGates n positions) (n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a99765c73635ceb8bd691a2ac8639e9ce3d86c25",
+  "reading": {
+    "en": {
+      "contribution": "The target captures a sharp universal depth bound with an all-kappa witness and a centered witness for every admissible positive rho count on odd chains.",
+      "credit": "Miguel García Fernández, Chiara Paletta and Ana L. Retore give the factorization and state the depth and centered placements in arXiv:2607.02093v1. The uniform layer assignment is the import audit’s deduction from their factorization.",
+      "motivation": "The circuit depth measures the number of sequential gate layers needed for one period of this open-chain transfer-matrix construction.",
+      "statement": "For an open chain of $N\\ge 2$ sites let $S\\subseteq\\{1,\\ldots,N-1\\}$ be the sites with inhomogeneity $\\rho$. All other sites, including site $N$, have inhomogeneity $+\\kappa$. Consider one period of the circuit obtained from $M\\propto t(\\kappa)$. Its chronological gate order is $\\widetilde K_N^L(\\kappa)$ at site $N$, followed by $Y_j$ on bonds $(j,j+1)$ for $j=N-1,\\ldots,1$, then $K_1^R(\\kappa)$ at site $1$, then $V_j$ on the bonds with $j\\in S$ in increasing $j$. Here $Y_j=W_j$ for $j\\in S$ and $Y_j=U_j$ elsewhere.\n\nEvery such circuit requires at least $N+1$ layers. The all-$+\\kappa$ circuit takes exactly $N+1$ layers. For odd $N$ and each $1\\le r\\le (N-1)/2$, the placement\n$$\nS=\\left\\{\\frac{N+1}{2}-r+1+2k : 0\\le k<r\\right\\}\n$$\nhas $r$ distinct allowed sites and its circuit also takes exactly $N+1$ layers. Thus it attains the minimum among placements with that fixed number of $\\rho$ sites.",
+      "title": "Sharp circuit depth with +κ and ρ inhomogeneities (García Fernández–Paletta–Retore, Eq. (72))"
+    },
+    "zh": {
+      "contribution": "目标给出所有允许配置的锐下界，并分别给出全正卡帕配置和奇数链长各允许正计数的中心配置作为达界见证。",
+      "credit": "Miguel García Fernández、Chiara Paletta 与 Ana L. Retore 在 arXiv:2607.02093v1 给出转移矩阵分解并陈述深度和中心配置。统一排层是本次录入核对从该分解得到的推论。",
+      "motivation": "开边界线路的一周期深度衡量转移矩阵分解中的基本门需要多少个先后施加的层。",
+      "statement": "考虑 $N\\ge 2$ 个站点的开边界链。设 $S\\subseteq\\{1,\\ldots,N-1\\}$ 为取非均匀参数 $\\rho$ 的站点，其余站点（包括站点 $N$）取 $+\\kappa$。考虑由 $M\\propto t(\\kappa)$ 得到的一周期线路。按时间顺序，先在站点 $N$ 施加 $\\widetilde K_N^L(\\kappa)$，再依 $j=N-1,\\ldots,1$ 在键 $(j,j+1)$ 上施加 $Y_j$，随后在站点 $1$ 施加 $K_1^R(\\kappa)$，最后依 $j$ 递增在 $j\\in S$ 的键上施加 $V_j$。当 $j\\in S$ 时 $Y_j=W_j$，其余处 $Y_j=U_j$。\n\n所有此类线路至少需要 $N+1$ 层。全取 $+\\kappa$ 的线路恰需 $N+1$ 层。对于奇数 $N$ 和每个 $1\\le r\\le (N-1)/2$，式 (72) 的配置\n$$\nS=\\left\\{\\frac{N+1}{2}-r+1+2k : 0\\le k<r\\right\\}\n$$\n给出 $r$ 个互异的允许站点，对应线路也恰需 $N+1$ 层，因此在固定 $\\rho$ 站点数为 $r$ 的配置中达到最小深度。",
+      "title": "+κ 与 ρ 非均匀参数的开边界线路最小深度（García Fernández–Paletta–Retore，式 (72)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-153618-33BA-GarciaFernandezPalettaRetoreRhoCircuitDepth",
+  "review_scope": {
+    "boundary_cases": "The empty placement is available at every permitted length. The positive-count odd case begins at N equal to three, and the largest allowed count has selected sites from two through N minus one in steps of two.",
+    "correspondence": {
+      "conclusion": "Every feasible layer count is at least N plus one. The empty placement and each Eq. (72) placement in its stated range attain N plus one, with the latter valid and of the prescribed cardinality.",
+      "correspondence": "Lemma 1 and the ordered-product conventions give the chronological list. Eq. (74) assigns the type of each sweep gate. Eq. (72) and footnote 15 give the finite arithmetic progression.",
+      "definitions": "The ordered list records all labelled occurrences by support. A schedule assigns a layer to every index and strictly orders the overlapping pairs.",
+      "hypotheses": "The chain has at least two sites, only positive kappa or rho occurs, and site N carries positive kappa. The Eq. (72) case requires odd length and a positive rho count at most half of N minus one.",
+      "reviewer": "site-review-_jMfMgTRl29ARiT7Y7HoTt5wmNyl4TnrGcxdAnqUtnk",
+      "scope": "The proposition treats one period, disjoint-support scheduling and two individual boundary factors. The source reports finite checks and the audit supplies the deduction for the fixed factorization.",
+      "source_statement": "Section 3.3.1, pp. 24–25, states the sharp bound and Eq. (72) placements for positive kappa and rho. Section 3.2.1, p. 19, supplies the all-kappa attaining case."
+    },
+    "dependencies": "The source uses the gate factorization of Lemma 1, the product conventions at Eqs. (31)–(32), disjoint-support commutation in Section 3.1.2, and the configurations in Eqs. (71)–(74). The Lean file imports Mathlib.",
+    "domains": "Chain lengths, counts, sites and layer bounds are natural numbers. Gate occurrences use list indices, admissible placements are finite sets, and available layers are zero-based finite indices.",
+    "nonvacuity": "At N equal to two the all-kappa chain fits three layers. At N equal to three the single selected site two yields the centered example with four layers.",
+    "preparer": "site-publication-a99765c73635ceb8bd691a2ac8639e9ce3d86c25",
+    "reviewer": "site-review-_jMfMgTRl29ARiT7Y7HoTt5wmNyl4TnrGcxdAnqUtnk",
+    "source_sha256": "42aaf8d4efb7585515e3d48f3e8aa1f84ed6b4ff14076c3cbcda86d3b746cf3a",
+    "target_digest": "a5016b4e5455e066f0cf41fa6ccce68308e494564dfd8ad8e8201d1792d17730"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Miguel García Fernández",
+      "Chiara Paletta",
+      "Ana L. Retore"
+    ],
+    "locator": "§3.3.1, “With inhomogeneities of types +κ and ρ”, pp. 24–25, Eqs. (72)–(74), Figures 13–14 and the paragraph immediately following Figure 14. Lemma 1 and Eq. (35), p. 12, give the factor order.",
+    "path": "README.md",
+    "prior_credit": "The authors state the bound and the attaining placements on p. 24 and report finite checks on p. 25. The bound follows from the ordered chain of all bond gates and both endpoint gates in their Lemma 1 and Eqs. (73)–(74). The additional gates at the sites in Eq. (72) have disjoint supports and can be inserted within those same layers. The all-κ staircase is also stated in §3.2.1, p. 19. The paper states the general depth conclusion without spelling out this scheduling argument.",
+    "revision": "a99765c73635ceb8bd691a2ac8639e9ce3d86c25",
+    "sha256": "42aaf8d4efb7585515e3d48f3e8aa1f84ed6b4ff14076c3cbcda86d3b746cf3a"
+  },
+  "source_digest": "42aaf8d4efb7585515e3d48f3e8aa1f84ed6b4ff14076c3cbcda86d3b746cf3a",
+  "sources": {
+    "README.md": {
+      "sha256": "42aaf8d4efb7585515e3d48f3e8aa1f84ed6b4ff14076c3cbcda86d3b746cf3a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate def rhoDepthBond (j : ℕ) : ℕ × ℕ := (j, j + 1)\n\n/-- The gate occurrences in chronological order from Lemma 1, with one-based sites. -/\nprivate def rhoDepthGates (n : ℕ) (positions : Finset ℕ) : List (ℕ × ℕ) :=\n  let bonds := (List.range (n - 1)).map Nat.succ\n  [(n, n)] ++ bonds.reverse.map rhoDepthBond ++ [(1, 1)] ++\n    (bonds.filter fun j => decide (j ∈ positions)).map rhoDepthBond\n\nprivate def rhoDepthOverlap (a b : ℕ × ℕ) : Prop :=\n  a.1 ≤ b.2 ∧ b.1 ≤ a.2\n\n/-- A schedule preserves the order of each pair of gate occurrences sharing a site. -/\nprivate def rhoDepthFits (gates : List (ℕ × ℕ)) (d : ℕ) : Prop :=\n  ∃ layer : Fin gates.length → Fin d,\n    ∀ i j : Fin gates.length, i.val < j.val →\n      rhoDepthOverlap (gates.get i) (gates.get j) →\n      (layer i).val < (layer j).val\n\nprivate def rhoDepthValid (n : ℕ) (positions : Finset ℕ) : Prop :=\n  ∀ j ∈ positions, 1 ≤ j ∧ j < n\n\n/-- Eq. (72), enumerated in increasing site order. -/\nprivate def rhoDepthCentered (n r : ℕ) : Finset ℕ :=\n  (Finset.range r).image (fun k => (n + 1) / 2 + 1 - r + 2 * k)\n\n/-- The sharp depth bound for the two allowed inhomogeneities and the placements in Eq. (72). -/\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 2 ≤ n →\n    rhoDepthFits (rhoDepthGates n ∅) (n + 1) ∧\n      ∀ positions : Finset ℕ, rhoDepthValid n positions →\n        ∀ d : ℕ, rhoDepthFits (rhoDepthGates n positions) d → n + 1 ≤ d) ∧\n  ∀ n r : ℕ, Odd n → 1 ≤ r → r ≤ (n - 1) / 2 →\n    let positions := rhoDepthCentered n r\n    rhoDepthValid n positions ∧ positions.card = r ∧\n      rhoDepthFits (rhoDepthGates n positions) (n + 1)\n",
+    "state": "preparing",
+    "target_digest": "a5016b4e5455e066f0cf41fa6ccce68308e494564dfd8ad8e8201d1792d17730"
+  },
+  "target_id": "proposition"
+}
