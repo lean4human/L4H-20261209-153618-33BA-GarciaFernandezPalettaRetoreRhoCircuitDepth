@@ -24,6 +24,30 @@
           "value": "下界与达界配置给出了转移矩阵构造中这些开边界线路族所需的确切层数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty placement is available at every permitted length. The positive-count odd case begins at N equal to three, and the largest allowed count has selected sites from two through N minus one in steps of two.",
+        "correspondence": {
+          "conclusion": "Every feasible layer count is at least N plus one. The empty placement and each Eq. (72) placement in its stated range attain N plus one, with the latter valid and of the prescribed cardinality.",
+          "correspondence": "Lemma 1 and the ordered-product conventions give the chronological list. Eq. (74) assigns the type of each sweep gate. Eq. (72) and footnote 15 give the finite arithmetic progression.",
+          "definitions": "The ordered list records all labelled occurrences by support. A schedule assigns a layer to every index and strictly orders the overlapping pairs.",
+          "hypotheses": "The chain has at least two sites, only positive kappa or rho occurs, and site N carries positive kappa. The Eq. (72) case requires odd length and a positive rho count at most half of N minus one.",
+          "reviewer": "site-review-_jMfMgTRl29ARiT7Y7HoTt5wmNyl4TnrGcxdAnqUtnk",
+          "scope": "The proposition treats one period, disjoint-support scheduling and two individual boundary factors. The source reports finite checks and the audit supplies the deduction for the fixed factorization.",
+          "source_statement": "Section 3.3.1, pp. 24–25, states the sharp bound and Eq. (72) placements for positive kappa and rho. Section 3.2.1, p. 19, supplies the all-kappa attaining case."
+        },
+        "dependencies": "The source uses the gate factorization of Lemma 1, the product conventions at Eqs. (31)–(32), disjoint-support commutation in Section 3.1.2, and the configurations in Eqs. (71)–(74). The Lean file imports Mathlib.",
+        "domains": "Chain lengths, counts, sites and layer bounds are natural numbers. Gate occurrences use list indices, admissible placements are finite sets, and available layers are zero-based finite indices.",
+        "evidence": {
+          "audit_sha256": "a3137a954e98454da27ad34be89daa7b7b84bd1b3187efaa812f5a8faee8358d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0401f1244ae8b0834768b9e25f7f6085f6fe75b02afe83e94145c793b47448cb"
+        },
+        "nonvacuity": "At N equal to two the all-kappa chain fits three layers. At N equal to three the single selected site two yields the centered example with four layers.",
+        "preparer": "site-publication-a99765c73635ceb8bd691a2ac8639e9ce3d86c25",
+        "reviewer": "site-review-_jMfMgTRl29ARiT7Y7HoTt5wmNyl4TnrGcxdAnqUtnk",
+        "source_sha256": "42aaf8d4efb7585515e3d48f3e8aa1f84ed6b4ff14076c3cbcda86d3b746cf3a",
+        "target_digest": "a5016b4e5455e066f0cf41fa6ccce68308e494564dfd8ad8e8201d1792d17730"
+      },
       "source": {
         "authors": [
           "Miguel García Fernández",
@@ -36,7 +60,7 @@
         "revision": "a99765c73635ceb8bd691a2ac8639e9ce3d86c25",
         "sha256": "42aaf8d4efb7585515e3d48f3e8aa1f84ed6b4ff14076c3cbcda86d3b746cf3a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a5016b4e5455e066f0cf41fa6ccce68308e494564dfd8ad8e8201d1792d17730"
     }
   }
